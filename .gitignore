@@ -1,6 +1,7 @@
 CLAUDE.md
 .claude/
 .DS_Store
+.venv/
 sandbox/
 *.env
 __pycache__/
