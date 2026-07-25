@@ -37,7 +37,7 @@ lerobot-find-cameras opencv
 ```
 
 ```bash
-export CAM=1
+export CAM=0
 ```
 
 HF identity (login once; whoami must print your username):
@@ -63,7 +63,7 @@ lerobot-teleoperate --robot.type=so101_follower --robot.port=$FPORT --robot.id=s
 ## 3. Rehearsal dataset (3 episodes, scrap repo)
 
 ```bash
-lerobot-record --robot.type=so101_follower --robot.port=$FPORT --robot.id=scylla_follower --robot.cameras="{ scene: {type: opencv, index_or_path: $CAM, width: 640, height: 480, fps: 30}}" --teleop.type=so101_leader --teleop.port=$LPORT --teleop.id=scylla_leader --display_data=true --dataset.repo_id=$HF_USER/robo-scylla-rehearsal --dataset.num_episodes=3 --dataset.single_task="Grab the warrior from the ship deck and throw it overboard" --dataset.episode_time_s=15 --dataset.reset_time_s=15 --dataset.streaming_encoding=true --dataset.encoder_threads=2
+lerobot-record --robot.type=so101_follower --robot.port=$FPORT --robot.id=scylla_follower --robot.cameras="{ scene: {type: opencv, index_or_path: $CAM, width: 640, height: 480, fps: 30}}" --teleop.type=so101_leader --teleop.port=$LPORT --teleop.id=scylla_leader --display_data=true --dataset.repo_id=$HF_USER/robo-scylla-rehearsal --dataset.num_episodes=3 --dataset.single_task="Grab the warrior from the ship deck and throw it overboard" --dataset.episode_time_s=15 --dataset.reset_time_s=30 --dataset.streaming_encoding=true --dataset.encoder_threads=2
 ```
 
 Keys (keep the terminal window focused): RIGHT ARROW = end episode early (press as soon as arm is back in lurk pose) · LEFT ARROW = discard and re-record current episode · ESC = end session (then it encodes + pushes).
@@ -77,17 +77,23 @@ Choreography rules — every episode:
 2. Grab the warrior NEAREST the arm. Always. One consistent rule.
 3. Grab by the helmet plume, brisk snatch, flick toward the drop zone, release.
 4. Depletion rounds: 5 warriors → episode → 4 → episode → … → empty → restock in NEW slot arrangement.
-5. Between episodes (15 s reset window): nudge ship to a random pose inside the taped zone.
-6. Botched a take? LEFT ARROW immediately, redo. Only clean episodes stay.
+5. Botched a take? LEFT ARROW immediately, redo. Only clean episodes stay.
+
+Reset window (30 s, teleop stays live, nothing is recorded, hands in frame are fine):
+- Drive arm back to lurk pose via leader (already there if episode ended right).
+- Nudge ship to a random pose inside the taped zone.
+- Thrown warriors stay on the floor until restock; on restock rounds, collect and re-arm the deck in a NEW slot arrangement.
+- Done early? RIGHT ARROW skips the rest of the reset wait.
+- Arm start pose: same lurk pose every episode, a few cm of sloppiness is fine. Never start from a random pose.
 
 ```bash
-lerobot-record --robot.type=so101_follower --robot.port=$FPORT --robot.id=scylla_follower --robot.cameras="{ scene: {type: opencv, index_or_path: $CAM, width: 640, height: 480, fps: 30}}" --teleop.type=so101_leader --teleop.port=$LPORT --teleop.id=scylla_leader --display_data=true --dataset.repo_id=$HF_USER/robo-scylla-grabs --dataset.num_episodes=55 --dataset.single_task="Grab the warrior from the ship deck and throw it overboard" --dataset.episode_time_s=15 --dataset.reset_time_s=15 --dataset.streaming_encoding=true --dataset.encoder_threads=2
+lerobot-record --robot.type=so101_follower --robot.port=$FPORT --robot.id=scylla_follower --robot.cameras="{ scene: {type: opencv, index_or_path: $CAM, width: 640, height: 480, fps: 30}}" --teleop.type=so101_leader --teleop.port=$LPORT --teleop.id=scylla_leader --display_data=true --dataset.repo_id=$HF_USER/robo-scylla-grabs --dataset.num_episodes=55 --dataset.single_task="Grab the warrior from the ship deck and throw it overboard" --dataset.episode_time_s=15 --dataset.reset_time_s=30 --dataset.streaming_encoding=true --dataset.encoder_threads=2
 ```
 
 Need a break / crashed mid-session? Resume (num_episodes then means ADDITIONAL episodes):
 
 ```bash
-lerobot-record --robot.type=so101_follower --robot.port=$FPORT --robot.id=scylla_follower --robot.cameras="{ scene: {type: opencv, index_or_path: $CAM, width: 640, height: 480, fps: 30}}" --teleop.type=so101_leader --teleop.port=$LPORT --teleop.id=scylla_leader --display_data=true --dataset.repo_id=$HF_USER/robo-scylla-grabs --dataset.num_episodes=10 --dataset.single_task="Grab the warrior from the ship deck and throw it overboard" --dataset.episode_time_s=15 --dataset.reset_time_s=15 --dataset.streaming_encoding=true --dataset.encoder_threads=2 --resume=true --dataset.root="$HOME/.cache/huggingface/lerobot/$HF_USER/robo-scylla-grabs"
+lerobot-record --robot.type=so101_follower --robot.port=$FPORT --robot.id=scylla_follower --robot.cameras="{ scene: {type: opencv, index_or_path: $CAM, width: 640, height: 480, fps: 30}}" --teleop.type=so101_leader --teleop.port=$LPORT --teleop.id=scylla_leader --display_data=true --dataset.repo_id=$HF_USER/robo-scylla-grabs --dataset.num_episodes=10 --dataset.single_task="Grab the warrior from the ship deck and throw it overboard" --dataset.episode_time_s=15 --dataset.reset_time_s=30 --dataset.streaming_encoding=true --dataset.encoder_threads=2 --resume=true --dataset.root="$HOME/.cache/huggingface/lerobot/$HF_USER/robo-scylla-grabs"
 ```
 
 ## 5. B-roll full-clears (3 long episodes — replay insurance + edit material)
