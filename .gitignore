@@ -1,0 +1,8 @@
+CLAUDE.md
+.claude/
+.DS_Store
+sandbox/
+*.env
+__pycache__/
+wandb/
+outputs/
