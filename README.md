@@ -1,8 +1,14 @@
 # robo-scylla
 
-An SO-101 arm plays Scylla: an ACT policy picks Greek-warrior figurines off a 3D-printed ship and throws them overboard. Trained from 55 teleoperated demonstrations, runs on-device on a MacBook.
+An SO-101 arm plays Scylla: a fully autonomous ACT policy picks Greek-warrior figurines off a 3D-printed ship and throws them overboard. Behavior-cloned from 55 teleoperated demonstrations, runs on-device on a MacBook.
 
-**What's real:** the clip shows a learned policy (behavior cloning, no teleoperation and no scripted replay). Single fixed scene camera, ship parked inside a taped zone with randomized pose, figurine positions varied across episodes.
+## Demo
+
+[![Robot arm clears the ship deck — autonomous run](https://vumbnail.com/1213392564.jpg)](https://vimeo.com/1213392564)
+
+## Setup
+
+Single fixed scene camera. The ship parks anywhere inside a taped zone — position and heading randomized during recording — and figurine positions vary across episodes.
 
 ## Numbers
 
