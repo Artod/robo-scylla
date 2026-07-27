@@ -130,16 +130,22 @@ hf auth login
 export HF_USER=Artod
 ```
 
+⚠ The recorder appends a timestamp to the Hub dataset name (e.g. robo-scylla-grabs_20260727_154210). Find the exact name in your datasets list at huggingface.co/Artod and set it here:
+
+```bash
+export DSREPO=Artod/robo-scylla-grabs_FILL_TIMESTAMP_FROM_HF
+```
+
 ⚠ Dry run first — 100 steps on YOUR dataset (~5 min). Note the wall-clock: real run ≈ 200× the post-download step time.
 
 ```bash
-lerobot-train --dataset.repo_id=$HF_USER/robo-scylla-grabs --policy.type=act --output_dir=/workspace/train/act_scylla_dry --job_name=act_scylla_dry --policy.device=cuda --wandb.enable=false --batch_size=8 --steps=100 --policy.push_to_hub=false
+lerobot-train --dataset.repo_id=$DSREPO --policy.type=act --output_dir=/workspace/train/act_scylla_dry --job_name=act_scylla_dry --policy.device=cuda --wandb.enable=false --batch_size=8 --steps=100 --policy.push_to_hub=false
 ```
 
 Success = dataset downloads, loss lines print, checkpoint written. Then the real run (expect 60–90 min):
 
 ```bash
-lerobot-train --dataset.repo_id=$HF_USER/robo-scylla-grabs --policy.type=act --output_dir=/workspace/train/act_scylla_v0 --job_name=act_scylla_v0 --policy.device=cuda --wandb.enable=false --batch_size=8 --steps=20000 --policy.repo_id=$HF_USER/robo-scylla-act-v0
+lerobot-train --dataset.repo_id=$DSREPO --policy.type=act --output_dir=/workspace/train/act_scylla_v0 --job_name=act_scylla_v0 --policy.device=cuda --wandb.enable=false --batch_size=8 --steps=20000 --policy.repo_id=$HF_USER/robo-scylla-act-v0
 ```
 
 Healthy = loss decreasing then flattening. After it finishes: confirm the model repo exists on your HF profile → ⚠ Terminate the pod (not Stop).
