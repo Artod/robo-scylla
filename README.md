@@ -6,6 +6,8 @@ An SO-101 arm plays Scylla: a fully autonomous ACT policy picks Greek-warrior fi
 
 [![Robot arm clears the ship deck — autonomous run](https://vumbnail.com/1213392564.jpg)](https://vimeo.com/1213392564)
 
+**[▶ Watch the demo (Vimeo, 32 s)](https://vimeo.com/1213392564)**
+
 ## Setup
 
 Single fixed scene camera. The ship parks anywhere inside a taped zone — position and heading randomized during recording — and figurine positions vary across episodes.
