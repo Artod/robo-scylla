@@ -93,7 +93,7 @@ caffeinate -di lerobot-record --robot.type=so101_follower --robot.port=$FPORT --
 Need a break / crashed mid-session? Resume (num_episodes then means ADDITIONAL episodes):
 
 ```bash
-caffeinate -di lerobot-record --robot.type=so101_follower --robot.port=$FPORT --robot.id=scylla_follower --robot.cameras="{ scene: {type: opencv, index_or_path: $CAM, width: 640, height: 480, fps: 30}}" --teleop.type=so101_leader --teleop.port=$LPORT --teleop.id=scylla_leader --display_data=true --dataset.repo_id=$HF_USER/robo-scylla-grabs --dataset.num_episodes=10 --dataset.single_task="Grab the warrior from the ship deck and throw it overboard" --dataset.episode_time_s=15 --dataset.reset_time_s=120 --dataset.streaming_encoding=true --dataset.encoder_threads=2 --resume=true --dataset.root="$HOME/.cache/huggingface/lerobot/$HF_USER/robo-scylla-grabs"
+caffeinate -di lerobot-record --robot.type=so101_follower --robot.port=$FPORT --robot.id=scylla_follower --robot.cameras="{ scene: {type: opencv, index_or_path: $CAM, width: 640, height: 480, fps: 30}}" --teleop.type=so101_leader --teleop.port=$LPORT --teleop.id=scylla_leader --display_data=true --dataset.repo_id=$HF_USER/robo-scylla-grabs --dataset.num_episodes=10 --dataset.single_task="Grab the warrior from the ship deck and throw it overboard" --dataset.episode_time_s=15 --dataset.reset_time_s=120 --dataset.streaming_encoding=true --dataset.encoder_threads=2 --resume=true --dataset.root="$(ls -dt $HOME/.cache/huggingface/lerobot/$HF_USER/robo-scylla-grabs* | head -n 1)"
 ```
 
 ## 5. B-roll full-clears (3 long episodes — replay insurance + edit material)
