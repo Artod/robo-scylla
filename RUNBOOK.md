@@ -127,7 +127,7 @@ hf auth login
 ```
 
 ```bash
-export HF_USER=$(hf auth whoami | head -n 1)
+export HF_USER=Artod
 ```
 
 ⚠ Dry run first — 100 steps on YOUR dataset (~5 min). Note the wall-clock: real run ≈ 200× the post-download step time.
